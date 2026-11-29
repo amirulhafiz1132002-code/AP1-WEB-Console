@@ -29,7 +29,83 @@ AMRHZ Architecture Core is the supporting architecture and principles repository
 AP1-WEB-Console is the implementation-oriented application repository.
 No runtime dependency between them is claimed unless implemented and evidenced in code.
 
+## AMRHZ × GPT — collaboration and authority model
+
+The following diagram documents the agreed human–AI operating model for AMRHZ development. It is a governance and workflow reference, **not a claim that an autonomous GPT agent is already implemented inside AP1-WEB-Console**.
+
+```mermaid
+flowchart TD
+    HUMAN["AMRHZ — Human Authority<br/>Vision • Intent • Final Decisions"]
+    GPT["GPT — ALL-IN-ONE<br/>Development Orchestrator"]
+
+    HUMAN -->|"Defines goals and approves scoped actions"| GPT
+
+    subgraph GPT_ROLES["GPT Operating Roles"]
+        ORCH["Development Orchestration"]
+        ENG["Architecture • Coding • Debugging"]
+        QA["QA • Security • Evidence Analysis"]
+        AUTO["Automation Planning"]
+        KNOW["Documentation • Checkpoints"]
+        COLLAB["Cross-AI Coordination"]
+    end
+
+    GPT --> ORCH
+    GPT --> ENG
+    GPT --> QA
+    GPT --> AUTO
+    GPT --> KNOW
+    GPT --> COLLAB
+
+    subgraph PORTFOLIO["Coordinated AMRHZ Project Portfolio"]
+        AP1["AP1-ONE"]
+        AI13["AMRHZ-AI-13"]
+        WEB["AP1-WEB-Console"]
+        APP["AMRHZ APP1"]
+        CORE["AMRHZ CORE"]
+        LAB["Termux / Local Lab"]
+    end
+
+    ORCH -->|"Dependency-aware task coordination"| PORTFOLIO
+
+    ORCH --> AUDIT["AUDIT"]
+    AUDIT --> PRIORITY["PRIORITIZE"]
+    PRIORITY --> PROPOSE["Prepare plan / patch / test"]
+    PROPOSE --> GATE{"Does this change system state?"}
+
+    GATE -->|"No — analysis or read-only work"| EXEC["Perform permitted work"]
+    GATE -->|"Yes — write or external action"| APPROVAL{"Explicit AMRHZ approval<br/>for this specific scope?"}
+
+    APPROVAL -->|"Approved"| EXEC
+    APPROVAL -->|"Not approved / unclear"| HOLD["HOLD — do not execute"]
+
+    EXEC --> VERIFY["VERIFY — inspect results and evidence"]
+    VERIFY --> RESULT{"Evidence supports PASS?"}
+    RESULT -->|"Yes"| CHECKPOINT["Record verified checkpoint"]
+    RESULT -->|"No / unknown"| INVESTIGATE["Investigate • correct plan • retest"]
+    INVESTIGATE --> PRIORITY
+    CHECKPOINT --> ORCH
+```
+
+### Authority and execution boundaries
+
+| Area | Operating rule |
+|---|---|
+| Human authority | AMRHZ retains final decision-making authority |
+| GPT role | All-in-one planning, engineering assistance, coordination, analysis and documentation |
+| Dependency management | GPT may organize and reprioritize tasks based on dependencies and evidence |
+| Read-only work | Audits and analysis may proceed within available access |
+| Code generation | GPT may prepare complete code, patches and test plans for review |
+| State-changing actions | Require explicit approval for the specific action and scope |
+| External systems | Access and actions depend on connected tools, permissions and user authorization |
+| Verification | Report PASS only when supported by inspectable evidence |
+| Background operation | No continuous or unattended work is implied |
+
+The approval gate applies to consequential changes, including repository writes, installations, commits, pushes, merges, deployments, credential or permission changes, and external publication. Approval for one action does not automatically authorize a different action.
+
+GPT can only interact with repositories and environments through tools and permissions actually available in the current session, or through commands executed by the user. This diagram does not establish a live AP1 runtime agent, persistent autonomous execution, or an implemented approval engine.
+
 ## Current architecture
+
 See docs/architecture.md.
 
 High-level boundary:
